@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Hidratación | Chris & Rafa 25 Nov - 2 Dic</title>
+    <link rel="stylesheet" href="pryP2.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos temporales para evitar problemas de carga */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1a237e;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .active {
+            display: block !important;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #546e7a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-tint"></i>
+                    <h1>Dashboard de Hidratación</h1>
+                </div>
+                <p class="subtitle">Registro Detallado - Semana del 25 de Noviembre al 2 de Diciembre</p>
+                <div class="week-info">
+                    <span class="week-badge">Semana 48</span>
+                    <span class="date-range">25 Nov - 2 Dic 2024</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navegación (SOLO 2 OPCIONES) -->
+        <nav class="dashboard-nav">
+            <button class="nav-link active" data-section="summary">
+                <i class="fas fa-chart-bar"></i> Resumen Gráfico
+            </button>
+            <button class="nav-link" data-section="detailed">
+                <i class="fas fa-list-check"></i> Registro Detallado
+            </button>
+        </nav>
+
+        <!-- SECCIÓN DE RESUMEN CON GRÁFICAS -->
+        <section id="summary" class="content-section active">
+            <div class="summary-cards">
+                <!-- Tarjeta de Chris -->
+                <div class="summary-card person1">
+                    <div class="person-header">
+                        <div class="person-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="person-info">
+                            <h3>Chris</h3>
+                            <p><i class="fas fa-bullseye"></i> Meta: 2,000 ml/día</p>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat">
+                            <div class="stat-value" id="total-chris">9.8</div>
+                            <div class="stat-label">Total Semanal</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="avg-chris">1,400</div>
+                            <div class="stat-label">Promedio Diario</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="goal-rate-chris">70%</div>
+                            <div class="stat-label">Meta Alcanzada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Rafa -->
+                <div class="summary-card person2">
+                    <div class="person-header">
+                        <div class="person-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="person-info">
+                            <h3>Rafa</h3>
+                            <p><i class="fas fa-bullseye"></i> Meta: 2,500 ml/día</p>
+                        </div>
+                    </div>
+                    <div class="stats-row">
+                        <div class="stat">
+                            <div class="stat-value" id="total-rafa">12.3</div>
+                            <div class="stat-label">Total Semanal</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="avg-rafa">1,757</div>
+                            <div class="stat-label">Promedio Diario</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="goal-rate-rafa">70.3%</div>
+                            <div class="stat-label">Meta Alcanzada</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Comparación -->
+                <div class="summary-card comparison">
+                    <div class="card-header">
+                        <h3><i class="fas fa-chart-line"></i> Comparación Semanal</h3>
+                    </div>
+                    <div class="comparison-stats">
+                        <div class="comparison-item">
+                            <div class="comparison-label">Diferencia Total:</div>
+                            <div class="comparison-value positive">+2.5 L</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-label">Mejor Día Conjunto:</div>
+                            <div class="comparison-value">Miércoles</div>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-label">Días con Meta Alcanzada:</div>
+                            <div class="comparison-value">3/7</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficas Principales -->
+            <div class="charts-section">
+                <!-- Gráfico Comparativo -->
+                <div class="chart-container large">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-column"></i> Comparativa Diaria</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color person1"></span>
+                                <span>Chris</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color person2"></span>
+                                <span>Rafa</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="comparativeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Distribución -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-pie"></i> Distribución de Chris</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segunda fila de gráficas -->
+            <div class="charts-section">
+                <!-- Gráfico de Líneas -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-chart-line"></i> Evolución Semanal</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Tipos de Bebida -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3><i class="fas fa-glass-water"></i> Tipos de Bebida</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="beverageChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE REGISTRO DETALLADO -->
+        <section id="detailed" class="content-section hidden">
+            <div class="detailed-header">
+                <h3><i class="fas fa-list-check"></i> Registro Detallado por Día y Hora</h3>
+                <div class="total-summary">
+                    <div class="total-item">
+                        <span class="total-label">Total Chris:</span>
+                        <span class="total-value" id="total-detailed-chris">9,800 ml</span>
+                    </div>
+                    <div class="total-item">
+                        <span class="total-label">Total Rafa:</span>
+                        <span class="total-value" id="total-detailed-rafa">12,300 ml</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selector de día -->
+            <div class="day-selector-container">
+                <div class="day-tabs">
+                    <button class="day-tab active" data-day="monday">
+                        <span>Lun 25 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="tuesday">
+                        <span>Mar 26 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="wednesday">
+                        <span>Mié 27 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="thursday">
+                        <span>Jue 28 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="friday">
+                        <span>Vie 29 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="saturday">
+                        <span>Sáb 30 Nov</span>
+                    </button>
+                    <button class="day-tab" data-day="sunday">
+                        <span>Dom 1 Dic</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor de registros -->
+            <div class="day-records-container">
+                <div class="day-records" id="day-records">
+                    <div class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> Cargando registros...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen por tipo de bebida -->
+            <div class="beverage-summary">
+                <div class="beverage-card">
+                    <h4><i class="fas fa-user"></i> Distribución de Bebidas - Chris</h4>
+                    <div class="beverage-list" id="chris-beverages">
+                        <div class="loading">Cargando...</div>
+                    </div>
+                </div>
+                <div class="beverage-card">
+                    <h4><i class="fas fa-user"></i> Distribución de Bebidas - Rafa</h4>
+                    <div class="beverage-list" id="rafa-beverages">
+                        <div class="loading">Cargando...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Datos del dashboard - TODO EN UN SOLO ARCHIVO
+        const hydrationData = {
+            days: ['Lun 25', 'Mar 26', 'Mié 27', 'Jue 28', 'Vie 29', 'Sáb 30', 'Dom 1'],
+            dates: ['25 Nov', '26 Nov', '27 Nov', '28 Nov', '29 Nov', '30 Nov', '1 Dic'],
+            
+            chris: {
+                name: "Chris",
+                dailyGoal: 2000,
+                dailyConsumption: [1973, 2000, 2323, 2796, 2046, 2450, 2050],
+                color: '#2196f3'
+            },
+            
+            rafa: {
+                name: "Rafa",
+                dailyGoal: 2500,
+                dailyConsumption: [3700, 3000, 4200, 3350, 3200, 3700, 3000],
+                color: '#4caf50'
+            }
+        };
+
+        // Datos detallados de Chris (actualizados)
+        const chrisDetailedData = {
+            monday: {
+                dayName: "Lunes 25 Nov",
+                consumptions: [
+                    { time: "6:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "9:20", description: "Lata de Monster", beverage: "energy", amount: 473 },
+                    { time: "11:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "13:30", description: "3 vasos de agua", beverage: "water", amount: 450 },
+                    { time: "17:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 1973
+            },
+            
+            tuesday: {
+                dayName: "Martes 26 Nov",
+                consumptions: [
+                    { time: "6:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "11:18", description: "Medio litro de agua", beverage: "water", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "15:30", description: "3 vasos de agua", beverage: "water", amount: 450 },
+                    { time: "17:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 2000
+            },
+            
+            wednesday: {
+                dayName: "Miércoles 27 Nov",
+                consumptions: [
+                    { time: "6:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "11:18", description: "Medio litro de agua", beverage: "water", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "15:00", description: "Lata de Monster", beverage: "energy", amount: 473 },
+                    { time: "17:30", description: "3 vasos de agua", beverage: "water", amount: 450 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 2323
+            },
+            
+            thursday: {
+                dayName: "Jueves 28 Nov",
+                consumptions: [
+                    { time: "6:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "11:18", description: "Medio litro de agua", beverage: "water", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "15:00", description: "2 latas de Monster", beverage: "energy", amount: 946 },
+                    { time: "17:30", description: "3 vasos de agua", beverage: "water", amount: 450 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 2796
+            },
+            
+            friday: {
+                dayName: "Viernes 29 Nov",
+                consumptions: [
+                    { time: "9:30", description: "Café capuchino", beverage: "coffee", amount: 350 },
+                    { time: "12:00", description: "Lata de Monster", beverage: "energy", amount: 473 },
+                    { time: "15:40", description: "Lata de cerveza", beverage: "beer", amount: 473 },
+                    { time: "17:00", description: "3 vasos de agua de Jamaica", beverage: "water", amount: 750 }
+                ],
+                total: 2046
+            },
+            
+            saturday: {
+                dayName: "Sábado 30 Nov",
+                consumptions: [
+                    { time: "8:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "12:00", description: "Medio litro de pulque de nuez", beverage: "pulque", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "13:30", description: "3 vasos de agua", beverage: "water", amount: 450 },
+                    { time: "16:00", description: "4 vasos de agua", beverage: "water", amount: 600 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 2450
+            },
+            
+            sunday: {
+                dayName: "Domingo 1 Dic",
+                consumptions: [
+                    { time: "6:30", description: "Licuado de plátano", beverage: "smoothie", amount: 500 },
+                    { time: "12:10", description: "Medio litro de agua", beverage: "water", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "14:00", description: "2 vasos de agua", beverage: "water", amount: 500 },
+                    { time: "17:00", description: "Vaso de agua", beverage: "water", amount: 150 },
+                    { time: "22:00", description: "Taza de café", beverage: "coffee", amount: 250 }
+                ],
+                total: 2050
+            }
+        };
+
+        // Datos detallados de Rafa (actualizados)
+        const rafaDetailedData = {
+            monday: {
+                dayName: "Lunes 25 Nov",
+                consumptions: [
+                    { time: "6:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "8:30", description: "Café", beverage: "coffee", amount: 300 },
+                    { time: "10:30", description: "Botella de agua", beverage: "water", amount: 1000 },
+                    { time: "14:00", description: "Vaso de agua", beverage: "water", amount: 400 },
+                    { time: "16:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "21:00", description: "Botella de agua", beverage: "water", amount: 1000 }
+                ],
+                total: 3700
+            },
+            
+            tuesday: {
+                dayName: "Martes 26 Nov",
+                consumptions: [
+                    { time: "6:30", description: "Café", beverage: "coffee", amount: 300 },
+                    { time: "12:30", description: "Botella de agua", beverage: "water", amount: 500 },
+                    { time: "16:00", description: "2 vasos de agua", beverage: "water", amount: 800 },
+                    { time: "18:30", description: "Vaso de agua", beverage: "water", amount: 400 },
+                    { time: "20:00", description: "Vaso de agua", beverage: "water", amount: 1000 }
+                ],
+                total: 3000
+            },
+            
+            wednesday: {
+                dayName: "Miércoles 27 Nov",
+                consumptions: [
+                    { time: "6:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "8:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "12:30", description: "Botella de agua", beverage: "water", amount: 1000 },
+                    { time: "16:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "17:30", description: "3 vasos de agua", beverage: "water", amount: 1200 },
+                    { time: "20:30", description: "Vaso de agua", beverage: "water", amount: 500 }
+                ],
+                total: 4200
+            },
+            
+            thursday: {
+                dayName: "Jueves 28 Nov",
+                consumptions: [
+                    { time: "9:30", description: "Taza de café", beverage: "coffee", amount: 350 },
+                    { time: "10:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "13:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "15:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "17:00", description: "2 vasos de agua", beverage: "water", amount: 1000 },
+                    { time: "23:00", description: "Vaso de agua", beverage: "water", amount: 500 }
+                ],
+                total: 3350
+            },
+            
+            friday: {
+                dayName: "Viernes 29 Nov",
+                consumptions: [
+                    { time: "10:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "11:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "15:30", description: "Botella de agua", beverage: "water", amount: 1000 },
+                    { time: "18:00", description: "Vaso de agua", beverage: "water", amount: 400 },
+                    { time: "20:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "20:30", description: "Café", beverage: "coffee", amount: 300 }
+                ],
+                total: 3200
+            },
+            
+            saturday: {
+                dayName: "Sábado 30 Nov",
+                consumptions: [
+                    { time: "6:00", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "8:30", description: "Café", beverage: "coffee", amount: 300 },
+                    { time: "10:30", description: "Botella de agua", beverage: "water", amount: 1000 },
+                    { time: "14:00", description: "Vaso de agua", beverage: "water", amount: 400 },
+                    { time: "16:30", description: "Vaso de agua", beverage: "water", amount: 500 },
+                    { time: "21:00", description: "Botella de agua", beverage: "water", amount: 1000 }
+                ],
+                total: 3700
+            },
+            
+            sunday: {
+                dayName: "Domingo 1 Dic",
+                consumptions: [
+                    { time: "6:30", description: "Café", beverage: "coffee", amount: 300 },
+                    { time: "12:30", description: "Botella de agua", beverage: "water", amount: 500 },
+                    { time: "16:00", description: "2 vasos de agua", beverage: "water", amount: 800 },
+                    { time: "18:30", description: "Vaso de agua", beverage: "water", amount: 400 },
+                    { time: "20:00", description: "Vaso de agua", beverage: "water", amount: 1000 }
+                ],
+                total: 3000
+            }
+        };
+
+        // Configuración de bebidas
+        const beverageConfig = {
+            water: { icon: "fas fa-tint", name: "Agua", color: "#29b6f6" },
+            coffee: { icon: "fas fa-mug-hot", name: "Café", color: "#6d4c41" },
+            smoothie: { icon: "fas fa-blender", name: "Licuado", color: "#ffb300" },
+            energy: { icon: "fas fa-bolt", name: "Energética", color: "#00e676" },
+            beer: { icon: "fas fa-beer", name: "Cerveza", color: "#ff9800" },
+            pulque: { icon: "fas fa-wine-bottle", name: "Pulque", color: "#8e24aa" }
+        };
+
+        // Variables para gráficos
+        let comparativeChart, distributionChart, lineChart, beverageChart;
+
+        // Inicializar cuando se carga la página
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard cargado');
+            
+            // Configurar navegación
+            setupNavigation();
+            
+            // Inicializar estadísticas
+            initializeStats();
+            
+            // Inicializar sección detallada
+            initializeDetailedSection();
+            
+            // Crear gráficos
+            createCharts();
+            
+            // Mostrar día inicial
+            showDayRecords('monday');
+        });
+
+        // Configurar navegación entre secciones
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const targetSection = this.getAttribute('data-section');
+                    
+                    // Actualizar navegación activa
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar sección correspondiente
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                        section.classList.add('hidden');
+                    });
+                    
+                    const targetElement = document.getElementById(targetSection);
+                    if (targetElement) {
+                        targetElement.classList.remove('hidden');
+                        targetElement.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Inicializar estadísticas
+        function initializeStats() {
+            const chris = hydrationData.chris;
+            const rafa = hydrationData.rafa;
+            
+            // Calcular totales
+            const totalChris = chris.dailyConsumption.reduce((a, b) => a + b, 0) / 1000;
+            const totalRafa = rafa.dailyConsumption.reduce((a, b) => a + b, 0) / 1000;
+            
+            // Calcular promedios
+            const avgChris = Math.round(chris.dailyConsumption.reduce((a, b) => a + b, 0) / 7);
+            const avgRafa = Math.round(rafa.dailyConsumption.reduce((a, b) => a + b, 0) / 7);
+            
+            // Calcular porcentajes de meta
+            const goalRateChris = Math.round((avgChris / chris.dailyGoal) * 100);
+            const goalRateRafa = Math.round((avgRafa / rafa.dailyGoal) * 100);
+            
+            // Actualizar valores
+            document.getElementById('total-chris').textContent = totalChris.toFixed(1);
+            document.getElementById('total-rafa').textContent = totalRafa.toFixed(1);
+            document.getElementById('avg-chris').textContent = avgChris;
+            document.getElementById('avg-rafa').textContent = avgRafa;
+            document.getElementById('goal-rate-chris').textContent = goalRateChris + '%';
+            document.getElementById('goal-rate-rafa').textContent = goalRateRafa + '%';
+            
+            // Actualizar totales detallados
+            document.getElementById('total-detailed-chris').textContent = formatMilliliters(totalChris * 1000);
+            document.getElementById('total-detailed-rafa').textContent = formatMilliliters(totalRafa * 1000);
+        }
+
+        // Inicializar sección detallada
+        function initializeDetailedSection() {
+            const dayTabs = document.querySelectorAll('.day-tab');
+            
+            dayTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Actualizar tabs activos
+                    dayTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar registros del día seleccionado
+                    const day = this.getAttribute('data-day');
+                    showDayRecords(day);
+                });
+            });
+            
+            // Calcular y mostrar resumen de bebidas
+            calculateBeverageSummary();
+        }
+
+        // Mostrar registros de un día específico
+        function showDayRecords(day) {
+            const container = document.getElementById('day-records');
+            const chrisDay = chrisDetailedData[day];
+            const rafaDay = rafaDetailedData[day];
+            
+            if (!chrisDay || !rafaDay) {
+                container.innerHTML = '<div class="loading">No hay datos para este día</div>';
+                return;
+            }
+            
+            let html = '';
+            
+            // Registros de Chris
+            html += `
+                <div class="person-records chris">
+                    <div class="person-records-header chris-header">
+                        <h4><i class="fas fa-user"></i> Chris - ${chrisDay.dayName}</h4>
+                        <div class="person-day-total chris-total">
+                            Total del día: ${formatMilliliters(chrisDay.total)}
+                        </div>
+                    </div>
+                    <div class="consumption-list">
+            `;
+            
+            chrisDay.consumptions.forEach(item => {
+                const beverage = beverageConfig[item.beverage];
+                html += `
+                    <div class="consumption-item">
+                        <div class="consumption-time">
+                            ${item.time}
+                        </div>
+                        <div class="consumption-details">
+                            <div class="consumption-description">${item.description}</div>
+                            <span class="consumption-beverage">
+                                <i class="${beverage.icon}"></i>
+                                ${beverage.name}
+                            </span>
+                        </div>
+                        <div class="consumption-amount">
+                            ${item.amount} ml
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            // Registros de Rafa
+            html += `
+                <div class="person-records rafa">
+                    <div class="person-records-header rafa-header">
+                        <h4><i class="fas fa-user"></i> Rafa - ${rafaDay.dayName}</h4>
+                        <div class="person-day-total rafa-total">
+                            Total del día: ${formatMilliliters(rafaDay.total)}
+                        </div>
+                    </div>
+                    <div class="consumption-list">
+            `;
+            
+            rafaDay.consumptions.forEach(item => {
+                const beverage = beverageConfig[item.beverage];
+                html += `
+                    <div class="consumption-item">
+                        <div class="consumption-time">
+                            ${item.time}
+                        </div>
+                        <div class="consumption-details">
+                            <div class="consumption-description">${item.description}</div>
+                            <span class="consumption-beverage">
+                                <i class="${beverage.icon}"></i>
+                                ${beverage.name}
+                            </span>
+                        </div>
+                        <div class="consumption-amount">
+                            ${item.amount} ml
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // Calcular resumen de bebidas
+        function calculateBeverageSummary() {
+            const chrisBeverages = {};
+            const rafaBeverages = {};
+            
+            // Calcular para Chris
+            Object.values(chrisDetailedData).forEach(day => {
+                day.consumptions.forEach(item => {
+                    if (!chrisBeverages[item.beverage]) {
+                        chrisBeverages[item.beverage] = 0;
+                    }
+                    chrisBeverages[item.beverage] += item.amount;
+                });
+            });
+            
+            // Calcular para Rafa
+            Object.values(rafaDetailedData).forEach(day => {
+                day.consumptions.forEach(item => {
+                    if (!rafaBeverages[item.beverage]) {
+                        rafaBeverages[item.beverage] = 0;
+                    }
+                    rafaBeverages[item.beverage] += item.amount;
+                });
+            });
+            
+            // Mostrar resultados
+            showBeverageList('chris-beverages', chrisBeverages);
+            showBeverageList('rafa-beverages', rafaBeverages);
+        }
+
+        // Mostrar lista de bebidas
+        function showBeverageList(containerId, beverages) {
+            const container = document.getElementById(containerId);
+            const total = Object.values(beverages).reduce((a, b) => a + b, 0);
+            
+            let html = '';
+            
+            Object.entries(beverages).forEach(([type, amount]) => {
+                const beverage = beverageConfig[type];
+                const percentage = Math.round((amount / total) * 100);
+                
+                html += `
+                    <div class="beverage-item ${type}">
+                        <div class="beverage-name">
+                            <i class="${beverage.icon}"></i>
+                            <span>${beverage.name}</span>
+                        </div>
+                        <div class="beverage-stats">
+                            <div class="beverage-total">${formatMilliliters(amount)}</div>
+                            <div class="beverage-percentage">${percentage}%</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Crear gráficos
+        function createCharts() {
+            createComparativeChart();
+            createDistributionChart();
+            createLineChart();
+            createBeverageChart();
+        }
+
+        // Gráfico comparativo
+        function createComparativeChart() {
+            const ctx = document.getElementById('comparativeChart').getContext('2d');
+            const chris = hydrationData.chris;
+            const rafa = hydrationData.rafa;
+            
+            comparativeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: hydrationData.dates,
+                    datasets: [
+                        {
+                            label: 'Chris',
+                            data: chris.dailyConsumption,
+                            backgroundColor: chris.color + '80',
+                            borderColor: chris.color,
+                            borderWidth: 2,
+                            borderRadius: 8
+                        },
+                        {
+                            label: 'Rafa',
+                            data: rafa.dailyConsumption,
+                            backgroundColor: rafa.color + '80',
+                            borderColor: rafa.color,
+                            borderWidth: 2,
+                            borderRadius: 8
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    family: 'Inter'
+                                },
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw} ml`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Mililitros (ml)',
+                                font: {
+                                    size: 14,
+                                    family: 'Inter',
+                                    weight: 'bold'
+                                }
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + ' ml';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de distribución
+        function createDistributionChart() {
+            const ctx = document.getElementById('distributionChart').getContext('2d');
+            const chris = hydrationData.chris;
+            
+            distributionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: hydrationData.dates,
+                    datasets: [{
+                        data: chris.dailyConsumption,
+                        backgroundColor: [
+                            '#2196f3', '#1976d2', '#0d47a1',
+                            '#64b5f6', '#42a5f5', '#90caf9', '#bbdefb'
+                        ],
+                        borderWidth: 3,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: {
+                                    size: 12,
+                                    family: 'Inter'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.raw;
+                                    const total = chris.dailyConsumption.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${context.label}: ${value} ml (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de líneas
+        function createLineChart() {
+            const ctx = document.getElementById('lineChart').getContext('2d');
+            const chris = hydrationData.chris;
+            const rafa = hydrationData.rafa;
+            
+            lineChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: hydrationData.days,
+                    datasets: [
+                        {
+                            label: 'Chris',
+                            data: chris.dailyConsumption,
+                            borderColor: chris.color,
+                            backgroundColor: chris.color + '20',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Rafa',
+                            data: rafa.dailyConsumption,
+                            borderColor: rafa.color,
+                            backgroundColor: rafa.color + '20',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Consumo (ml)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Gráfico de bebidas
+        function createBeverageChart() {
+            const ctx = document.getElementById('beverageChart').getContext('2d');
+            
+            // Calcular consumo por tipo para Chris
+            const chrisBeverages = {};
+            Object.values(chrisDetailedData).forEach(day => {
+                day.consumptions.forEach(item => {
+                    if (!chrisBeverages[item.beverage]) {
+                        chrisBeverages[item.beverage] = 0;
+                    }
+                    chrisBeverages[item.beverage] += item.amount;
+                });
+            });
+            
+            const beverageTypes = Object.keys(chrisBeverages);
+            const beverageAmounts = Object.values(chrisBeverages);
+            const beverageColors = beverageTypes.map(type => beverageConfig[type].color);
+            
+            beverageChart = new Chart(ctx, {
+                type: 'polarArea',
+                data: {
+                    labels: beverageTypes.map(type => beverageConfig[type].name),
+                    datasets: [{
+                        data: beverageAmounts,
+                        backgroundColor: beverageColors,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Funciones de utilidad
+        function formatMilliliters(ml) {
+            if (ml >= 1000) {
+                return (ml / 1000).toFixed(1) + ' L';
+            }
+            return ml + ' ml';
+        }
+
+        // Forzar recarga de CSS si hay problemas
+        setTimeout(() => {
+            const links = document.querySelectorAll('link[rel="stylesheet"]');
+            links.forEach(link => {
+                const href = link.href;
+                link.href = '';
+                link.href = href;
+            });
+        }, 100);
+    </script>
+</body>
+</html>
